@@ -58,7 +58,7 @@
   "selector": {
     "snmp_version": {
       "options": {
-        "3": "SNMP v3 (empfohlen)",
+        "3": "SNMP v3",
         "2c": "SNMP v2c"
       }
     },

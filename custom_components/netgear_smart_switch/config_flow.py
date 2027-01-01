@@ -121,8 +121,8 @@ class SwitchConfigFlow(ConfigFlow, domain=DOMAIN):
                 ),
                 vol.Required(
                     CONF_SNMP_VERSION,
-                    default=defaults.get(CONF_SNMP_VERSION, VERSION_3),
-                ): _select([VERSION_3, VERSION_2C], "snmp_version"),
+                    default=defaults.get(CONF_SNMP_VERSION, VERSION_2C),
+                ): _select([VERSION_2C, VERSION_3], "snmp_version"),
             }
         )
         return self.async_show_form(step_id="user", data_schema=schema)

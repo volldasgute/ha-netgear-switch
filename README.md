@@ -21,12 +21,18 @@ Eine Port-Beschreibung im Switch erscheint im Namen, zum Beispiel
 
 ## Switch vorbereiten
 
-In der Weboberfläche unter **System → SNMP**:
+**SNMP v2c mit Lesezugriff** ist beim GS724TPv2 der passende Weg:
 
-- **SNMP v3 (empfohlen):** einen Benutzer mit Anmeldung und Verschlüsselung und
-  nur Lesezugriff einrichten.
-- **SNMP v2c:** eine eigene Community mit **Read Only** anlegen und auf die
-  IP-Adresse von Home Assistant beschränken. v2c überträgt unverschlüsselt.
+1. **System → SNMP → SNMPv1/v2 → Community Configuration** öffnen.
+2. Eine eigene, schwer zu erratende Community mit **Read Only** anlegen.
+3. Als **Management Station IP** die Adresse von Home Assistant und als Maske
+   `255.255.255.255` eintragen.
+
+v2c überträgt unverschlüsselt. Die Community deshalb nirgends sonst verwenden.
+
+**SNMP v3** wird unterstützt, ist bei diesem Modell aber nicht zu empfehlen: Der
+Switch kennt dafür nur den Benutzer `admin`, immer mit Schreibzugriff. Als
+Anmeldeschlüssel dient dessen Login-Passwort, das dann in Home Assistant läge.
 
 ## Installation
 
