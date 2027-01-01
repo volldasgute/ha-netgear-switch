@@ -45,12 +45,14 @@
   "options": {
     "step": {
       "init": {
-        "title": "Abfrage",
+        "title": "Einstellungen",
         "data": {
-          "scan_interval": "Intervall"
+          "scan_interval": "Intervall",
+          "show_panel": "„Switch“ in der Seitenleiste zeigen"
         },
         "data_description": {
-          "scan_interval": "So oft wird der Switch gelesen."
+          "scan_interval": "So oft wird der Switch gelesen.",
+          "show_panel": "Nur für Administratoren sichtbar."
         }
       }
     }

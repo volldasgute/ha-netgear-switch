@@ -21,6 +21,7 @@ from homeassistant.const import (
 )
 from homeassistant.core import callback
 from homeassistant.helpers.selector import (
+    BooleanSelector,
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
@@ -45,6 +46,7 @@ from .const import (
     CONF_COMMUNITY,
     CONF_PRIV_KEY,
     CONF_PRIV_PROTOCOL,
+    CONF_SHOW_PANEL,
     CONF_SNMP_VERSION,
     DEFAULT_PORT,
     DEFAULT_SCAN_INTERVAL,
@@ -235,15 +237,18 @@ def _check_keys(user_input: dict[str, Any]) -> dict[str, str]:
 
 
 class SwitchOptionsFlow(OptionsFlowWithReload):
-    """Change the polling interval."""
+    """Change the polling interval and the panel."""
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Show the only option."""
+        """Show the options."""
         if user_input is not None:
             return self.async_create_entry(
-                data={CONF_SCAN_INTERVAL: int(user_input[CONF_SCAN_INTERVAL])}
+                data={
+                    CONF_SCAN_INTERVAL: int(user_input[CONF_SCAN_INTERVAL]),
+                    CONF_SHOW_PANEL: user_input[CONF_SHOW_PANEL],
+                }
             )
         current = self.config_entry.options.get(
             CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL
@@ -258,7 +263,11 @@ class SwitchOptionsFlow(OptionsFlowWithReload):
                         unit_of_measurement="s",
                         mode=NumberSelectorMode.BOX,
                     )
-                )
+                ),
+                vol.Required(
+                    CONF_SHOW_PANEL,
+                    default=self.config_entry.options.get(CONF_SHOW_PANEL, True),
+                ): BooleanSelector(),
             }
         )
         return self.async_show_form(step_id="init", data_schema=schema)

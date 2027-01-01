@@ -166,3 +166,59 @@ async def test_v3_login(hass, v3_port, auth_key, priv_key, works, monkeypatch):
                 await client.get(c.m.SYS_DESCR)
     finally:
         client.close()
+
+
+async def test_panel_and_overview(
+    hass, switch, hass_ws_client, hass_read_only_access_token
+):
+    entry = (await start(hass, switch))["result"]
+    await entry.runtime_data.async_refresh()
+    panels = hass.data["frontend_panels"]
+    assert panels["netgear-switch"].require_admin
+
+    admin = await hass_ws_client(hass)
+    await admin.send_json_auto_id(
+        {"type": "netgear_smart_switch/overview", "port": 2}
+    )
+    result = (await admin.receive_json())["result"]
+    assert result["switches"] == [{"id": entry.entry_id, "name": "keller-switch"}]
+    shown = result["switch"]
+    assert (len(shown["ports"]), shown["poe_usage"], shown["online"]) == (26, 16, True)
+    assert shown["ports"][1]["alias"] == "Kamera"
+    assert shown["history"] and shown["port_history"]["port"] == 2
+    assert "127.0.0.1" not in str(result) and "lesen" not in str(result)
+
+    other = await hass_ws_client(hass, hass_read_only_access_token)
+    await other.send_json_auto_id({"type": "netgear_smart_switch/overview"})
+    assert (await other.receive_json())["error"]["code"] == "unauthorized"
+
+    flow = await hass.config_entries.options.async_init(entry.entry_id)
+    await hass.config_entries.options.async_configure(
+        flow["flow_id"], {"scan_interval": 60, "show_panel": False}
+    )
+    await hass.async_block_till_done()
+    assert "netgear-switch" not in panels
+    assert entry.runtime_data.update_interval.total_seconds() == 60
+
+
+async def test_script_is_served(hass, switch, hass_client_no_auth):
+    await start(hass, switch)
+    web = await hass_client_no_auth()
+    answer = await web.get("/netgear_smart_switch/netgear-switch-panel.js")
+    assert answer.status == 200 and "netgear-switch-card" in await answer.text()
+
+
+def test_history_keeps_two_hours():
+    from custom_components.netgear_smart_switch.history import History
+    from custom_components.netgear_smart_switch.model import PortState, SwitchState
+
+    history = History()
+    for second in range(0, 10_000, 10):
+        rate = None if second == 9_990 else 2.0
+        ports = {1: PortState(rx_rate=rate, tx_rate=1.0), 2: PortState(rx_rate=3.0)}
+        history.add(second, SwitchState(taken_at=second, ports=ports))
+    points = history.total()
+    assert len(points) <= 240 and points[0][0] >= 9_990 - 7_200
+    assert points[0][1] == 5.0
+    assert history.port(1)[0][1:] == [2.0, 1.0]
+    assert history.port(99) == []

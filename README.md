@@ -1,7 +1,7 @@
 # Netgear Smart Switch für Home Assistant
 
 Liest Netgear-Switches der Smart-Managed-Reihe per SNMP aus. Entwickelt für den
-**GS724TPv2** (Firmware 2.0.8.21). Andere Modelle mit SNMP können funktionieren,
+**GS724TPv2** und dort mit Firmware 2.0.8.21 getestet. Andere Modelle mit SNMP können funktionieren,
 sind aber nicht getestet.
 
 Die Integration **liest nur**. Sie kann am Switch nichts verändern.
@@ -13,11 +13,24 @@ Die Integration **liest nur**. Sie kann am Switch nichts verändern.
 | Verbindung | Zahl der verbundenen Ports |
 | Empfang und Senden in Mbit/s | PoE-Leistung und PoE-Budget |
 | PoE-Status | letzter Neustart |
-| PoE-Leistung, falls der Switch sie per SNMP liefert | |
+| PoE-Leistung, falls der Switch sie per SNMP liefert (GS724TPv2: nein) | |
 | Geschwindigkeit und Gesamtmenge (zunächst deaktiviert) | |
 
 Eine Port-Beschreibung im Switch erscheint im Namen, zum Beispiel
 „Port 2 (Kamera) Verbindung“. Nach einer Änderung die Integration neu laden.
+
+## Ansicht „Switch“
+
+Nach der Einrichtung erscheint in der Seitenleiste **Switch**: Port-Grafik wie am
+Gerät, PoE-Auslastung, Durchsatz der letzten zwei Stunden, aktivste Ports und
+eine Tabelle aller Ports. Nur Administratoren sehen die Seite. Ausblenden:
+**Geräte & Dienste → Netgear Smart Switch → Konfigurieren**.
+
+Dieselbe Ansicht gibt es als Karte für eigene Dashboards:
+
+```yaml
+type: custom:netgear-switch-card
+```
 
 ## Switch vorbereiten
 
