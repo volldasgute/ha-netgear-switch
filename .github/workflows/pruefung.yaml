@@ -12,17 +12,21 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
       - run: pip install -r requirements-test.txt
+      # Gleiche Versionen der Nebenbibliotheken wie in Home Assistant selbst.
+      - run: >-
+          pip install -r requirements-test.txt habluetooth -c
+          "$(python -c 'import homeassistant as h; print(h.__path__[0])')/package_constraints.txt"
       - run: pip list | grep -i -E "^(homeassistant|pysnmp) "
       - run: pytest -q
   hassfest:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: home-assistant/actions/hassfest@master
   hacs:
     runs-on: ubuntu-latest
@@ -30,5 +34,5 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # Logo und GitHub-Themen kommen vor der ersten Veröffentlichung.
-          ignore: brands topics
+          # Logo, Themen und Lizenz kommen vor der ersten Veröffentlichung.
+          ignore: brands topics license
