@@ -1,0 +1,133 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect a switch",
+        "description": "SNMP must be enabled on the switch. Read access is enough.",
+        "data": {
+          "host": "IP address",
+          "port": "Port",
+          "snmp_version": "SNMP version"
+        }
+      },
+      "v2c": {
+        "title": "SNMP v2c",
+        "description": "Enter the read-only community.",
+        "data": {
+          "community": "Community"
+        }
+      },
+      "v3": {
+        "title": "SNMP v3",
+        "data": {
+          "username": "User name",
+          "auth_protocol": "Authentication",
+          "auth_key": "Authentication key",
+          "priv_protocol": "Encryption",
+          "priv_key": "Encryption key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No answer. Check the address, whether SNMP is enabled, and the community. A wrong community looks the same as no answer.",
+      "invalid_auth": "The switch rejected the user name or one of the keys.",
+      "no_ports": "The device answers but has no Ethernet ports.",
+      "key_too_short": "At least 8 characters.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This switch is already set up.",
+      "wrong_device": "This is a different switch.",
+      "reauth_successful": "Saved.",
+      "reconfigure_successful": "Saved."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling",
+        "data": {
+          "scan_interval": "Interval"
+        },
+        "data_description": {
+          "scan_interval": "How often the switch is read."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snmp_version": {
+      "options": {
+        "3": "SNMP v3 (recommended)",
+        "2c": "SNMP v2c"
+      }
+    },
+    "auth_protocol": {
+      "options": {
+        "sha": "SHA-1",
+        "sha256": "SHA-256",
+        "sha512": "SHA-512",
+        "md5": "MD5"
+      }
+    },
+    "priv_protocol": {
+      "options": {
+        "aes128": "AES-128",
+        "aes256": "AES-256",
+        "des": "DES",
+        "none": "None"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "port_link": {
+        "name": "Port {port} link"
+      }
+    },
+    "sensor": {
+      "port_rx_rate": {
+        "name": "Port {port} received"
+      },
+      "port_tx_rate": {
+        "name": "Port {port} sent"
+      },
+      "port_poe_status": {
+        "name": "Port {port} PoE",
+        "state": {
+          "disabled": "Off",
+          "searching": "No device",
+          "delivering": "Supplying",
+          "fault": "Fault",
+          "test": "Test",
+          "other_fault": "Other fault"
+        }
+      },
+      "port_poe_power": {
+        "name": "Port {port} PoE power"
+      },
+      "port_speed": {
+        "name": "Port {port} speed"
+      },
+      "port_rx_bytes": {
+        "name": "Port {port} received total"
+      },
+      "port_tx_bytes": {
+        "name": "Port {port} sent total"
+      },
+      "ports_up": {
+        "name": "Connected ports",
+        "unit_of_measurement": "Ports"
+      },
+      "poe_usage": {
+        "name": "PoE power"
+      },
+      "poe_budget": {
+        "name": "PoE budget"
+      },
+      "boot_time": {
+        "name": "Last restart"
+      }
+    }
+  }
+}

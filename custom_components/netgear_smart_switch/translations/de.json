@@ -1,0 +1,133 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Switch verbinden",
+        "description": "Am Switch muss SNMP eingeschaltet sein. Lesezugriff genügt.",
+        "data": {
+          "host": "IP-Adresse",
+          "port": "Port",
+          "snmp_version": "SNMP-Version"
+        }
+      },
+      "v2c": {
+        "title": "SNMP v2c",
+        "description": "Gib die Community mit Lesezugriff ein.",
+        "data": {
+          "community": "Community"
+        }
+      },
+      "v3": {
+        "title": "SNMP v3",
+        "data": {
+          "username": "Benutzername",
+          "auth_protocol": "Anmeldeverfahren",
+          "auth_key": "Anmeldeschlüssel",
+          "priv_protocol": "Verschlüsselung",
+          "priv_key": "Verschlüsselungsschlüssel"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Keine Antwort. Prüfe die Adresse, ob SNMP eingeschaltet ist, und die Community. Eine falsche Community sieht genauso aus wie keine Antwort.",
+      "invalid_auth": "Der Switch hat den Benutzernamen oder einen der Schlüssel abgelehnt.",
+      "no_ports": "Das Gerät antwortet, hat aber keine Ethernet-Ports.",
+      "key_too_short": "Mindestens 8 Zeichen.",
+      "unknown": "Unerwarteter Fehler, siehe Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieser Switch ist schon eingerichtet.",
+      "wrong_device": "Das ist ein anderer Switch.",
+      "reauth_successful": "Gespeichert.",
+      "reconfigure_successful": "Gespeichert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Abfrage",
+        "data": {
+          "scan_interval": "Intervall"
+        },
+        "data_description": {
+          "scan_interval": "So oft wird der Switch gelesen."
+        }
+      }
+    }
+  },
+  "selector": {
+    "snmp_version": {
+      "options": {
+        "3": "SNMP v3 (empfohlen)",
+        "2c": "SNMP v2c"
+      }
+    },
+    "auth_protocol": {
+      "options": {
+        "sha": "SHA-1",
+        "sha256": "SHA-256",
+        "sha512": "SHA-512",
+        "md5": "MD5"
+      }
+    },
+    "priv_protocol": {
+      "options": {
+        "aes128": "AES-128",
+        "aes256": "AES-256",
+        "des": "DES",
+        "none": "Keine"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "port_link": {
+        "name": "Port {port} Verbindung"
+      }
+    },
+    "sensor": {
+      "port_rx_rate": {
+        "name": "Port {port} Empfang"
+      },
+      "port_tx_rate": {
+        "name": "Port {port} Senden"
+      },
+      "port_poe_status": {
+        "name": "Port {port} PoE",
+        "state": {
+          "disabled": "Aus",
+          "searching": "Kein Gerät",
+          "delivering": "Versorgt",
+          "fault": "Fehler",
+          "test": "Test",
+          "other_fault": "Anderer Fehler"
+        }
+      },
+      "port_poe_power": {
+        "name": "Port {port} PoE-Leistung"
+      },
+      "port_speed": {
+        "name": "Port {port} Geschwindigkeit"
+      },
+      "port_rx_bytes": {
+        "name": "Port {port} Empfangen gesamt"
+      },
+      "port_tx_bytes": {
+        "name": "Port {port} Gesendet gesamt"
+      },
+      "ports_up": {
+        "name": "Verbundene Ports",
+        "unit_of_measurement": "Ports"
+      },
+      "poe_usage": {
+        "name": "PoE-Leistung"
+      },
+      "poe_budget": {
+        "name": "PoE-Budget"
+      },
+      "boot_time": {
+        "name": "Letzter Neustart"
+      }
+    }
+  }
+}
