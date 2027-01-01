@@ -1,0 +1,13 @@
+{
+  "domain": "netgear_smart_switch",
+  "name": "Netgear Smart Switch",
+  "codeowners": ["@volldasgute"],
+  "config_flow": true,
+  "documentation": "https://github.com/volldasgute/ha-netgear-switch",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/volldasgute/ha-netgear-switch/issues",
+  "loggers": ["pysnmp", "pyasn1"],
+  "requirements": ["pysnmp>=7.1.21,<8"],
+  "version": "0.1.0"
+}
