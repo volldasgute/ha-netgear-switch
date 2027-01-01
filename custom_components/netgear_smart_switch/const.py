@@ -11,6 +11,7 @@ CONF_AUTH_PROTOCOL = "auth_protocol"
 CONF_AUTH_KEY = "auth_key"
 CONF_PRIV_PROTOCOL = "priv_protocol"
 CONF_PRIV_KEY = "priv_key"
+CONF_SHOW_PANEL = "show_panel"
 
 VERSION_2C = "2c"
 VERSION_3 = "3"

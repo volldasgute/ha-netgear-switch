@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from datetime import datetime, timedelta
 import logging
+import time
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
@@ -37,6 +38,7 @@ from .const import (
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
 )
+from .history import History
 from .model import SwitchInfo, SwitchState
 
 _LOGGER = logging.getLogger(__name__)
@@ -85,6 +87,7 @@ class SwitchCoordinator(DataUpdateCoordinator[SwitchState]):
         )
         self.client = client
         self.boot_time: datetime | None = None
+        self.history = History()
 
     async def _async_setup(self) -> None:
         """Read the static data once."""
@@ -103,6 +106,7 @@ class SwitchCoordinator(DataUpdateCoordinator[SwitchState]):
             raise ConfigEntryAuthFailed(str(err)) from err
         except SwitchError as err:
             raise UpdateFailed(str(err)) from err
+        self.history.add(time.time(), state)
         if state.uptime is not None:
             boot = dt_util.utcnow().replace(microsecond=0) - timedelta(
                 seconds=int(state.uptime)

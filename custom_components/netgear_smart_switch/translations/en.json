@@ -45,12 +45,14 @@
   "options": {
     "step": {
       "init": {
-        "title": "Polling",
+        "title": "Settings",
         "data": {
-          "scan_interval": "Interval"
+          "scan_interval": "Interval",
+          "show_panel": "Show “Switch” in the sidebar"
         },
         "data_description": {
-          "scan_interval": "How often the switch is read."
+          "scan_interval": "How often the switch is read.",
+          "show_panel": "Only visible to administrators."
         }
       }
     }
